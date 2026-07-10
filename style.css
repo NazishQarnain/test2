@@ -1,0 +1,20 @@
+body { font-family: 'Inter', sans-serif; }
+
+/* Top navbar */
+.navlink { border-radius: 0.75rem; padding: 0.35rem 0.7rem; transition: background 0.15s; }
+.navlink:hover { background-color: rgba(0,0,0,0.05); }
+.dark .navlink:hover { background-color: rgba(255,255,255,0.07); }
+.navlink.active { background-color: #0a0a0a; color: #fff; }
+.dark .navlink.active { background-color: #f4f4f5; color: #09090b; }
+
+/* Bottom nav active */
+.bnav-item { transition: all 0.15s; min-width: 52px; }
+.bnav-item.text-blue-600 span { transform: scale(1.1); }
+
+/* Hide scrollbar but keep scroll */
+.overflow-y-auto { scrollbar-width: thin; scrollbar-color: #d1d5db transparent; }
+.dark .overflow-y-auto { scrollbar-color: #3f3f46 transparent; }
+
+/* Smooth page transitions */
+#app { animation: fadeIn 0.15s ease; }
+@keyframes fadeIn { from { opacity: 0.7; } to { opacity: 1; } }

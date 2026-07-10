@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MujConnects</title>
+  <meta name="description" content="MUJ Campus Connect — Chat, Resources, Events & More" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4yMcM0WjM_iFHhIv7NEbRriyySOii4CdZ25fHoXOrpG064aDWfUiMkE6kPQqeVelmmt5S3ZVo0O5V0fc1ZX2hBpP-eo5yJiSeLtyvIKISdEm_r4eCSBcr2pEqLHhyphenhyphen3bCV71p2prpc1PfobKoBKnzoVOauvZzZa-2_yIehVYIfAFrA7-uNbJoAEjfC6Gti/s1080/photo_6289670243252636530_y.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors pb-16 sm:pb-0">
+
+  <!-- Top header (desktop) -->
+  <header class="sticky top-0 border-b bg-white/80 backdrop-blur dark:bg-zinc-900/80 dark:border-zinc-800 z-10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between h-14 px-4">
+      <a href="#home" class="flex items-center gap-2">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4yMcM0WjM_iFHhIv7NEbRriyySOii4CdZ25fHoXOrpG064aDWfUiMkE6kPQqeVelmmt5S3ZVo0O5V0fc1ZX2hBpP-eo5yJiSeLtyvIKISdEm_r4eCSBcr2pEqLHhyphenhyphen3bCV71p2prpc1PfobKoBKnzoVOauvZzZa-2_yIehVYIfAFrA7-uNbJoAEjfC6Gti/s1080/photo_6289670243252636530_y.jpg" alt="logo" class="h-8 w-8 rounded-xl object-cover" />
+        <h1 class="font-bold text-lg">MujConnects</h1>
+      </a>
+      <nav class="hidden sm:flex items-center gap-1 text-sm" id="navbar"></nav>
+      <button id="menuBtn" class="sm:hidden border rounded-xl px-3 py-1.5 dark:border-zinc-700">☰</button>
+    </div>
+    <div id="mobileNav" class="hidden sm:hidden max-w-5xl mx-auto px-4 pb-3 flex flex-col gap-1 text-sm border-t dark:border-zinc-800"></div>
+  </header>
+
+  <main id="app" class="max-w-5xl mx-auto px-4 py-6"></main>
+
+  <footer class="hidden sm:block border-t py-6 text-center text-xs text-zinc-500 dark:border-zinc-800 mt-8">
+    © <span id="year"></span> MujConnects · Made by Nazish Qarnain
+  </footer>
+
+  <!-- Mobile Bottom Navbar -->
+  <nav id="bottomNav" class="sm:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-t dark:border-zinc-800 z-20 hidden">
+    <div class="flex items-center justify-around h-14 px-2">
+      <a href="#home" class="bnav-item flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl" data-page="home">
+        <span class="text-xl">🏠</span><span class="text-[10px]">Home</span>
+      </a>
+      <a href="#chat" class="bnav-item flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl" data-page="chat">
+        <span class="text-xl">💬</span><span class="text-[10px]">Chat</span>
+      </a>
+      <a href="#resources" class="bnav-item flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl" data-page="resources">
+        <span class="text-xl">📚</span><span class="text-[10px]">Resources</span>
+      </a>
+      <a href="#dm" class="bnav-item flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl" data-page="dm">
+        <span class="text-xl">📩</span><span class="text-[10px]">Messages</span>
+      </a>
+      <a href="#more" class="bnav-item flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl" data-page="more" id="moreBtn">
+        <span class="text-xl">⋯</span><span class="text-[10px]">More</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- "More" bottom sheet -->
+  <div id="moreSheet" class="fixed inset-0 z-30 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="closeMoreSheet()"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-white dark:bg-zinc-900 rounded-t-2xl p-4 pb-8 border-t dark:border-zinc-800">
+      <div class="w-10 h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+      <div class="grid grid-cols-4 gap-3" id="moreGrid"></div>
+    </div>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script src="utils.js"></script>
+  <script src="auth.js"></script>
+  <script src="home.js"></script>
+  <script src="chat.js"></script>
+  <script src="resources.js"></script>
+  <script src="lostandfound.js"></script>
+  <script src="extras.js"></script>
+  <script src="campusmap.js"></script>
+  <script src="academic.js"></script>
+  <script src="social.js"></script>
+  <script src="dm.js"></script>
+  <script src="profile.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

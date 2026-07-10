@@ -1,0 +1,62 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "chats": {
+      "$room": {
+        ".read": "auth != null",
+        "messages": { ".write": "auth != null" },
+        "announcements": { ".read": "auth != null", ".write": "auth != null" },
+        "polls": { ".read": "auth != null", ".write": "auth != null" },
+        "online": {
+          "$uid": { ".read": "auth != null", ".write": "auth != null && auth.uid == $uid" }
+        },
+        "pinnedMessage": { ".read": "auth != null", ".write": "auth != null" }
+      }
+    },
+    "dms": {
+      "$room": {
+        ".read": "auth != null && ($room.contains(auth.uid))",
+        ".write": "auth != null && ($room.contains(auth.uid))"
+      }
+    },
+    "followers": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "following": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "heaters": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "stories": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "resources": {
+      "$courseKey": { ".read": "auth != null", ".write": "auth != null" }
+    },
+    "lostandfound": { ".read": "auth != null", ".write": "auth != null" },
+    "exams": {
+      "$room": { ".read": "auth != null", ".write": "auth != null" }
+    },
+    "confessions": { ".read": "auth != null", ".write": "auth != null" },
+    "marketplace": { ".read": "auth != null", ".write": "auth != null" },
+    "rollIndex": { ".read": "auth != null", ".write": "auth != null" }
+  }
+}
